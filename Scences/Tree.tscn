@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://t6jppajib203"]
+
+[ext_resource type="Texture2D" uid="uid://gngdh8te63a8" path="res://Assets/Tiles/tree.png" id="1_nbyt5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3g63s"]
+radius = 17.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dn7q5"]
+atlas = ExtResource("1_nbyt5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72j6q"]
+atlas = ExtResource("1_nbyt5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxwtr"]
+atlas = ExtResource("1_nbyt5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsxdo"]
+atlas = ExtResource("1_nbyt5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yv26"]
+atlas = ExtResource("1_nbyt5")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vwwco"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dn7q5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72j6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxwtr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsxdo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3yv26")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Tree" type="CharacterBody2D" unique_id=1661826524]
+scale = Vector2(5, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1034690568]
+shape = SubResource("CircleShape2D_3g63s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1697727266]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_vwwco")
+autoplay = "default"
+frame_progress = 0.63144034
