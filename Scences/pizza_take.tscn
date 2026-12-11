@@ -8,3 +8,11 @@ size = Vector2(130, 104)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=232174841]
 position = Vector2(55, 42)
 shape = SubResource("RectangleShape2D_vwwco")
+
+[node name="BakeBar" type="ProgressBar" parent="." unique_id=2050437681]
+visible = false
+offset_right = 136.0
+offset_bottom = 17.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-10, -185)
+show_percentage = false
