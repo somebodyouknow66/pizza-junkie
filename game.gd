@@ -8,10 +8,10 @@ extends Node2D
 
 @onready var player: CharacterBody2D = $CharacterBody2D
 @onready var shop: Area2D = $PizzaTake
-@onready var bake_bar : ProgressBar = $BakeBar
+@onready var bake_bar : ProgressBar = $PizzaTake/BakeBar
 @onready var order_timer: Timer = $OrderTimer
 @onready var info: Label = $CanvasLayer/InfoLabel
-@onready var shop_buttom: Button = $CanvasLayer/ShopButton
+@onready var shop_button: Button = $CanvasLayer/ShopButton
 @onready var order_label: Label = $CanvasLayer/OrderLabel
 
 var shop_open := false
@@ -29,18 +29,18 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if shop_open:
 		update_baking(delta)
 	update_patience(delta)
 	handle_interact()
 	update_screen()
 
-func update_backing(delta: float) -> void:
+func update_baking(delta: float) -> void:
 	var baking = find_order("baking")
 	
 	if baking == null:
-		backing = find_order("waiting")
+		baking = find_order("waiting")
 		if baking == null:
 			bake_bar.hide()
 			return
@@ -75,9 +75,9 @@ func handle_interact() -> void:
 	if shop.overlaps_body(player):
 		var picked := 0
 		for order in orders:
-			if order.state == "ready"
-			order.state = "carrying"
-			picked += 1
+			if order.state == "ready":
+				order.state = "carrying"
+				picked += 1
 		if picked > 0:
 			last_message = "Picked up %d pizza(s). Deliver them!" % picked
 		else:
@@ -85,41 +85,100 @@ func handle_interact() -> void:
 		return
 			
 	for order in orders:
-		if order.state == "carry" and order.house.overlaps_body(player):
+		if order.state == "carrying" and order.house.overlaps_body(player):
 			deliver(order)
 			return
 				
 func deliver(order: Dictionary) -> void:
 	var pay := base_pay
-	text := "On time"
+	var text := "On time"
 	
 	if order.time_left > deliver_time / 2.0:
 		pay += tip
 		text = "Early! Tip +%d" % tip
-	elif order_timer
-				
+	elif order.time_left < 0.0:
+		pay -= late_penalty
+		text = "Late! %d" % -late_penalty
+	
+	coins = max(coins + pay, 0)
+	last_message = "%s (%+d coins)" % [text, pay]
+	
+	order.house.get_node("Bar").hide()
+	orders.erase(order)
 
-	# Pressing E during the game
-	if Input.is_action_just_pressed("interact"):
-		if not has_pizza and shop.overlaps_body(player):
-			# Take a pizza, pick a random house
-			has_pizza = true
-			target = get_tree().get_nodes_in_group("houses").pick_random()
-			show_sign_at(target, "Deliver here")
-		elif has_pizza and target.overlaps_body(player):
-			# Deliver it
-			has_pizza = false
-			score += 1
-			show_sign_at(shop, "Take Pizza!")
-			
-	info.text = "Score: %d    Time: %d" % [score, int(ceil(timer.time_left))]
+func _on_order_timer_timeout() -> void:
+	var free_houses := []
+	for house in get_tree().get_nodes_in_group("houses"):
+		if not house_has_order(house):
+			free_houses.append(house)
+	if free_houses.is_empty():
+		return
 
+	var house = free_houses.pick_random()
+	var bar: ProgressBar = house.get_node("Bar")
+	bar.max_value = deliver_time
+	bar.value = deliver_time
+	bar.modulate = Color.GREEN
+	bar.show()
 
-func show_sign_at(place: Node2D, text: String) -> void:
-	sign_label.text = text
-	sign_label.position = place.position + Vector2(0, -60)
+	next_id += 1
+	orders.append({
+		"id": next_id,
+		"house": house,
+		"state": "waiting",
+		"time_left": deliver_time,
+	})
 		
-func _on_game_timer_timeout() -> void:
-	game_over = true
-	sign_label.hide()
-	info.text = "TIME's UP! Score: %dn\nPress E to play again" % score
+		
+func _on_shop_button_toggled(toggled_on: bool) -> void:
+	shop_open = toggled_on
+	if toggled_on:
+		shop_button.text = "Shop: ON"
+		last_message = "Shop is open!"
+		_on_order_timer_timeout()
+		order_timer.start()
+	else:
+		shop_button.text = "Shop: OFF"
+		last_message = "Shop is closed. No new orders, no baking."
+		order_timer.stop()
+		
+func update_screen() -> void:
+	info.text = "Coins: %d     Carrying: %d\n%s" % [coins, count_state("carrying"), last_message]
+
+	var text := "ORDERS\n"
+	if orders.is_empty():
+		text += "(none)"
+	for order in orders:
+		var status: String = order.state.capitalize()
+		if order.state == "baking":
+			status = "Baking %d%%" % int(bake_progress / bake_time * 100.0)
+		var seconds := int(ceil(max(order.time_left, 0.0)))
+		var late := "  LATE!" if order.time_left < 0.0 else ""
+		text += "#%d  %s  -  %s  -  %ds%s\n" % [order.id, house_name(order.house), status, seconds, late]
+	order_label.text = text
+	
+func find_order(state: String):
+	for order in orders:
+		if order.state == state:
+			return order
+	return null
+	
+func count_state(state: String) -> int:
+	var n := 0
+	for order in orders:
+		if order.state == state:
+			n += 1
+	return n
+	
+func house_has_order(house: Node) -> bool:
+	for order in orders:
+		if order.house == house:
+			return true
+	return false
+	
+func house_name(house: Node) -> String:
+	var n := str(house.name).trim_prefix("PizzaDelivery")
+	if n == "":
+		n = "1"
+	return "Houses " + n
+	
