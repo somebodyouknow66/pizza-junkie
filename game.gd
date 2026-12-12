@@ -2,9 +2,9 @@ extends Node2D
 
 @export var bake_time := 6.0
 @export var deliver_time := 40.0
-@export var base_pay := 10
-@export var tip := 5
-@export var late_penalty := 15
+@export var base_pay := 15
+@export var tip := 7
+@export var late_penalty := 7
 
 @onready var player: CharacterBody2D = $CharacterBody2D
 @onready var shop: Area2D = $PizzaTake
@@ -13,6 +13,7 @@ extends Node2D
 @onready var info: Label = $CanvasLayer/InfoLabel
 @onready var shop_button: Button = $CanvasLayer/ShopButton
 @onready var order_label: Label = $CanvasLayer/OrderLabel
+
 
 var shop_open := false
 var coins := 0
@@ -25,6 +26,15 @@ var orders := []
 
 func _ready() -> void:
 	bake_bar.hide()
+
+	for house in get_tree().get_nodes_in_group("houses"):
+		house.get_node("Bar").hide()
+
+	if not shop_button.toggled.is_connected(_on_shop_button_toggled):
+		shop_button.toggled.connect(_on_shop_button_toggled)
+	if not order_timer.timeout.is_connected(_on_order_timer_timeout):
+		order_timer.timeout.connect(_on_order_timer_timeout)
+
 	update_screen()
 
 
@@ -143,11 +153,9 @@ func _on_shop_button_toggled(toggled_on: bool) -> void:
 		order_timer.stop()
 		
 func update_screen() -> void:
-	info.text = "Coins: %d     Carrying: %d\n%s" % [coins, count_state("carrying"), last_message]
+	info.text = "Coins: %d      Carrying: %d\n%s" % [coins, count_state("carrying"), last_message]
 
 	var text := "ORDERS\n"
-	if orders.is_empty():
-		text += "(none)"
 	for order in orders:
 		var status: String = order.state.capitalize()
 		if order.state == "baking":

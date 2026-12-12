@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://lr04lsy2ofwd" path="res://Assets/Tiles/TX Tileset Grass.png" id="2_lc4f4"]
 [ext_resource type="Texture2D" uid="uid://v5r8gga4qhha" path="res://Assets/Tiles/TX Plant.png" id="3_6cww0"]
 [ext_resource type="Texture2D" uid="uid://tatid05i3ubm" path="res://Assets/Pizza House/Pizzaa house.png" id="3_m4qw5"]
-[ext_resource type="PackedScene" uid="uid://b85ai5ux27yl5" path="res://player.tscn" id="4_824ie"]
+[ext_resource type="PackedScene" uid="uid://gxrhynmlxujv" path="res://player.tscn" id="4_824ie"]
 [ext_resource type="Texture2D" uid="uid://cv08yyb8ddjk2" path="res://Assets/Tiles/TX Tileset Stone Ground.png" id="4_tjo62"]
 [ext_resource type="Texture2D" uid="uid://c871ga6pfmu17" path="res://Assets/Town/house 3.png" id="6_vldoy"]
 [ext_resource type="Texture2D" uid="uid://blmtacsynn4i6" path="res://Assets/Town/house 4.png" id="7_u40xr"]
@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://byh1tr4ru8tr8" path="res://Assets/Town/swwf.png" id="16_7npxb"]
 [ext_resource type="Texture2D" uid="uid://c3qgf5tsid5yu" path="res://Assets/Town/sdf.png" id="17_ac3tn"]
 [ext_resource type="Texture2D" uid="uid://bvcbu5jusq8u2" path="res://Assets/Town/ss.png" id="18_8yqyo"]
+[ext_resource type="FontFile" uid="uid://oums1gxxl5rd" path="res://Assets/Fonts/CherryBombOne-Regular.ttf" id="19_51c5s"]
+[ext_resource type="FontFile" uid="uid://c35kf1j5eso11" path="res://Assets/Fonts/Rayton Brink Demo.ttf" id="20_51c5s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_odpsm"]
 texture = ExtResource("1_824ie")
@@ -1331,7 +1333,7 @@ scale = Vector2(7.546874, 6.4062505)
 texture = ExtResource("13_51c5s")
 
 [node name="CharacterBody2D" parent="." unique_id=200238094 instance=ExtResource("4_824ie")]
-position = Vector2(-616, 448)
+position = Vector2(-586, 470)
 
 [node name="Tree" parent="." unique_id=1661826524 instance=ExtResource("14_vnleo")]
 position = Vector2(-127.00009, 163.99998)
@@ -1384,28 +1386,24 @@ position = Vector2(2053, 652)
 [node name="PizzaDelivery8" parent="." unique_id=1082891438 instance=ExtResource("15_vnleo")]
 position = Vector2(2343, 666)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=187617482]
+[node name="OrderTimer" type="Timer" parent="." unique_id=409422447]
+wait_time = 8.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1111503254]
 
 [node name="InfoLabel" type="Label" parent="CanvasLayer" unique_id=666650978]
-offset_left = 900.0
-offset_top = 20.0
-offset_right = 1029.0
-offset_bottom = 67.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.0
+offset_right = 68.0
+offset_bottom = 79.0
+grow_horizontal = 2
 offset_transform_enabled = true
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0, 2.5518558, 0, 1)
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 28
 text = "Coin = 0"
-
-[node name="ShopButton" type="Button" parent="CanvasLayer" unique_id=813659857]
-offset_left = -868.0
-offset_top = 36.0
-offset_right = -653.0
-offset_bottom = 134.0
-offset_transform_enabled = true
-offset_transform_position = Vector2(20, 115)
-focus_mode = 0
-theme_override_font_sizes/font_size = 32
-toggle_mode = true
-text = "Shop = OFF"
 
 [node name="OrderLabel" type="Label" parent="CanvasLayer" unique_id=1129951693]
 offset_left = 30.0
@@ -1415,5 +1413,12 @@ offset_bottom = -127.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(20, 150)
 
-[node name="OrderTimer" type="Timer" parent="." unique_id=409422447]
-wait_time = 8.0
+[node name="ShopButton" type="Button" parent="CanvasLayer" unique_id=297904972]
+offset_left = 27.0
+offset_top = 6.0
+offset_right = 121.0
+offset_bottom = 37.0
+theme_override_fonts/font = ExtResource("20_51c5s")
+theme_override_font_sizes/font_size = 39
+toggle_mode = true
+text = "Shop = OFF"

@@ -10,8 +10,10 @@ position = Vector2(54.5, 84)
 shape = SubResource("RectangleShape2D_3g63s")
 
 [node name="Bar" type="ProgressBar" parent="." unique_id=961543555]
-offset_right = 121.0
-offset_bottom = 21.0
+offset_left = -9.0
+offset_top = 3.0
+offset_right = 112.0
+offset_bottom = 24.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(30, -130)
 show_percentage = false
