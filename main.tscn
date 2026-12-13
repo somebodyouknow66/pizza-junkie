@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://btl4q5pokd7ql" path="res://Removal-933.png" id="8_kek77"]
 [ext_resource type="Texture2D" uid="uid://b70yhryenmav1" path="res://cash.png" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://bl12723dtpv4a" path="res://message.gd" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://bpngog1uab4hf" path="res://world_btn.gd" id="11_efxa6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -51,6 +52,9 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48qg"]
+bg_color = Color(0, 0, 0, 1)
 
 [node name="Node3D" type="Node3D" unique_id=1305520180]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14659119, 0)
@@ -272,4 +276,20 @@ theme_override_fonts/font = ExtResource("4_272bh")
 theme_override_font_sizes/font_size = 25
 script = ExtResource("10_4c57u")
 
+[node name="WorldBtn" type="Button" parent="." unique_id=162015068]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 876.0
+offset_top = -175.0
+offset_right = 1157.0
+offset_bottom = -103.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_272bh")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxFlat_w48qg")
+text = "World"
+script = ExtResource("11_efxa6")
+
 [connection signal="pressed" from="ShopButton" to="ShopButton" method="_on_pressed"]
+[connection signal="pressed" from="WorldBtn" to="WorldBtn" method="_on_pressed"]

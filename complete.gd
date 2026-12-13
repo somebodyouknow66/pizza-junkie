@@ -16,7 +16,6 @@ extends Node2D
 
 
 var shop_open := false
-var coins := 0
 var next_id := 0
 var bake_progress := 0.0
 var last_message := "Press the button to open the shop"
@@ -40,6 +39,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	
 	if shop_open:
 		update_baking(delta)
 	update_patience(delta)
@@ -110,7 +110,7 @@ func deliver(order: Dictionary) -> void:
 		pay -= late_penalty
 		text = "Late! %d" % -late_penalty
 	
-	coins = max(coins + pay, 0)
+	Game.coins = max(Game.coins + pay, 0)
 	last_message = "%s (%+d coins)" % [text, pay]
 	
 	order.house.get_node("Bar").hide()
@@ -156,11 +156,11 @@ func _on_shop_button_toggled(toggled_on: bool) -> void:
 			order.house.get_node("Bar").hide()
 		orders.clear()
 		
-		coins = max(coins - canceled * 5, 0)
+		Game.coins = max(Game.coins - canceled * 5, 0)
 		last_message = "Shop closed! %d order(s) canceled (-%d coins)" % [canceled, canceled * 5]
 		
 func update_screen() -> void:
-	info.text = "Coins: %d      Carrying: %d\n%s" % [coins, count_state("carrying"), last_message]
+	info.text = "Coins: %d      Carrying: %d\n%s" % [Game.coins, count_state("carrying"), last_message]
 
 	var text := "ORDERS\n"
 	for order in orders:

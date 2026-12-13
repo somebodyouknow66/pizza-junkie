@@ -22,6 +22,8 @@
 [ext_resource type="FontFile" uid="uid://c35kf1j5eso11" path="res://Assets/Fonts/Rayton Brink Demo.ttf" id="20_51c5s"]
 [ext_resource type="Texture2D" uid="uid://bn4ovk2lcp6w8" path="res://Assets/Tiles/note book.png" id="20_uo8xi"]
 [ext_resource type="FontFile" uid="uid://bt3g214lqvu4d" path="res://Assets/Fonts/Chieezy Burger.otf" id="21_jc28h"]
+[ext_resource type="FontFile" uid="uid://bse6csi6u8d6h" path="res://CherryBombOne-Regular.ttf" id="23_ac3tn"]
+[ext_resource type="Script" uid="uid://bfqhca0qyik5o" path="res://casino_button.gd" id="24_8yqyo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_odpsm"]
 texture = ExtResource("1_824ie")
@@ -1288,6 +1290,9 @@ sources/2 = SubResource("TileSetAtlasSource_51c5s")
 sources/4 = SubResource("TileSetAtlasSource_uo8xi")
 sources/5 = SubResource("TileSetAtlasSource_jc28h")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sw5c6"]
+bg_color = Color(0, 0, 0, 1)
+
 [node name="Node2D" type="Node2D" unique_id=512909054]
 script = ExtResource("1_tjo62")
 
@@ -1301,6 +1306,102 @@ tile_set = SubResource("TileSet_3g63s")
 position = Vector2(-407, 330.00003)
 scale = Vector2(0.2747845, 0.273399)
 texture = ExtResource("3_m4qw5")
+
+[node name="Label" type="Label" parent="." unique_id=1779810969]
+texture_filter = 1
+offset_left = 2340.0
+offset_top = -127.0
+offset_right = 2579.0
+offset_bottom = -21.000015
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "Aslam"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=974975331]
+texture_filter = 1
+offset_left = 2302.0
+offset_top = 440.0
+offset_right = 2541.0
+offset_bottom = 546.0
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "Mohsinn"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1715262147]
+texture_filter = 1
+offset_left = 2011.0
+offset_top = 438.0
+offset_right = 2250.0
+offset_bottom = 544.0
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "somebodyouknow"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="." unique_id=647809225]
+texture_filter = 1
+offset_left = 1991.0
+offset_top = -132.0
+offset_right = 2230.0
+offset_bottom = -26.000015
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "Dr Doom"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="." unique_id=1504605454]
+texture_filter = 1
+offset_left = 1499.0
+offset_top = 152.0
+offset_right = 1738.0
+offset_bottom = 258.0
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "Batman"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="." unique_id=859691652]
+texture_filter = 1
+offset_left = 1173.0
+offset_top = 159.0
+offset_right = 1412.0
+offset_bottom = 265.0
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "Hannan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="." unique_id=968907429]
+texture_filter = 1
+offset_left = 818.0
+offset_top = 157.0
+offset_right = 1057.0
+offset_bottom = 263.0
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "Thor"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label8" type="Label" parent="." unique_id=1370728126]
+texture_filter = 1
+offset_left = 467.0
+offset_top = 159.0
+offset_right = 706.0
+offset_bottom = 265.0
+theme_override_fonts/font = ExtResource("19_51c5s")
+theme_override_font_sizes/font_size = 35
+text = "Pizza Family"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Aslam" type="Sprite2D" parent="." unique_id=58682294]
 texture_filter = 1
@@ -1395,34 +1496,47 @@ position = Vector2(-341, 129)
 [node name="PizzaTake" parent="." unique_id=1746977949 instance=ExtResource("14_y687k")]
 position = Vector2(-461, 395)
 
-[node name="PizzaDelivery" parent="." unique_id=1527163969 instance=ExtResource("15_vnleo")]
+[node name="Pizza Family2" parent="." unique_id=1527163969 instance=ExtResource("15_vnleo")]
 position = Vector2(500, 374)
 
-[node name="PizzaDelivery2" parent="." unique_id=1860061220 instance=ExtResource("15_vnleo")]
+[node name="Thor2" parent="." unique_id=1860061220 instance=ExtResource("15_vnleo")]
 position = Vector2(852, 369)
 
-[node name="PizzaDelivery3" parent="." unique_id=1844815019 instance=ExtResource("15_vnleo")]
+[node name="Hannann2" parent="." unique_id=1844815019 instance=ExtResource("15_vnleo")]
 position = Vector2(1204, 369)
 
-[node name="PizzaDelivery4" parent="." unique_id=1871428506 instance=ExtResource("15_vnleo")]
+[node name="Batman2" parent="." unique_id=1871428506 instance=ExtResource("15_vnleo")]
 position = Vector2(1535, 364)
 
-[node name="PizzaDelivery5" parent="." unique_id=1190085747 instance=ExtResource("15_vnleo")]
+[node name="Dr Doom2" parent="." unique_id=1190085747 instance=ExtResource("15_vnleo")]
 position = Vector2(2028, 79)
 
-[node name="PizzaDelivery6" parent="." unique_id=1372439603 instance=ExtResource("15_vnleo")]
+[node name="Aslam2" parent="." unique_id=1372439603 instance=ExtResource("15_vnleo")]
 position = Vector2(2373, 81)
 
-[node name="PizzaDelivery7" parent="." unique_id=1946237841 instance=ExtResource("15_vnleo")]
+[node name="somebodyouknow2" parent="." unique_id=1946237841 instance=ExtResource("15_vnleo")]
 position = Vector2(2053, 652)
 
-[node name="PizzaDelivery8" parent="." unique_id=1082891438 instance=ExtResource("15_vnleo")]
+[node name="Mohsinn2" parent="." unique_id=1082891438 instance=ExtResource("15_vnleo")]
 position = Vector2(2343, 666)
 
 [node name="OrderTimer" type="Timer" parent="." unique_id=409422447]
 wait_time = 8.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1111503254]
+
+[node name="CasinoButton" type="Button" parent="CanvasLayer" unique_id=1864719556]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -72.0
+offset_right = 281.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("23_ac3tn")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxFlat_sw5c6")
+text = "Casino"
+script = ExtResource("24_8yqyo")
 
 [node name="NoteBook" type="Sprite2D" parent="CanvasLayer" unique_id=2108577143]
 texture_filter = 1
@@ -1469,3 +1583,5 @@ theme_override_fonts/font = ExtResource("20_51c5s")
 theme_override_font_sizes/font_size = 39
 toggle_mode = true
 text = "Shop = OFF"
+
+[connection signal="pressed" from="CanvasLayer/CasinoButton" to="CanvasLayer/CasinoButton" method="_on_pressed"]

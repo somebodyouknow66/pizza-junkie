@@ -1,9 +1,9 @@
 extends Node
 
 
-var coins = 50
-var dice_rolls = 10
-var pizza_chips = 10
+var coins = 0
+var dice_rolls = 0
+var pizza_chips = 0
 
 var msg = ""
 
