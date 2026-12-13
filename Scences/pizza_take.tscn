@@ -1,55 +1,7 @@
 [gd_scene format=3 uid="uid://csb6axoiqmj8b"]
 
-[ext_resource type="Texture2D" uid="uid://gngdh8te63a8" path="res://Assets/Tiles/tree.png" id="1_48gna"]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vwwco"]
 size = Vector2(130, 104)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dn7q5"]
-atlas = ExtResource("1_48gna")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_72j6q"]
-atlas = ExtResource("1_48gna")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fxwtr"]
-atlas = ExtResource("1_48gna")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rsxdo"]
-atlas = ExtResource("1_48gna")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3yv26"]
-atlas = ExtResource("1_48gna")
-region = Rect2(128, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_0l6bl"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dn7q5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_72j6q")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fxwtr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rsxdo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3yv26")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 3.0
-}]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_72b4p"]
-radius = 17.0
 
 [node name="PizzaTake" type="Area2D" unique_id=1746977949]
 
@@ -64,15 +16,3 @@ offset_bottom = 17.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(-10, -185)
 show_percentage = false
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1375743824]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1737287392]
-texture_filter = 1
-scale = Vector2(0.99999994, 0.99999994)
-sprite_frames = SubResource("SpriteFrames_0l6bl")
-autoplay = "default"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1842016654]
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("CircleShape2D_72b4p")

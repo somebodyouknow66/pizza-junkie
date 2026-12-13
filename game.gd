@@ -149,8 +149,15 @@ func _on_shop_button_toggled(toggled_on: bool) -> void:
 		order_timer.start()
 	else:
 		shop_button.text = "Shop: OFF"
-		last_message = "Shop is closed. No new orders, no baking."
 		order_timer.stop()
+		
+		var canceled := orders.size()
+		for order in orders:
+			order.house.get_node("Bar").hide()
+		orders.clear()
+		
+		coins = max(coins - canceled * 5, 0)
+		last_message = "Shop closed! %d order(s) canceled (-%d coins)" % [canceled, canceled * 5]
 		
 func update_screen() -> void:
 	info.text = "Coins: %d      Carrying: %d\n%s" % [coins, count_state("carrying"), last_message]
@@ -161,8 +168,8 @@ func update_screen() -> void:
 		if order.state == "baking":
 			status = "Baking %d%%" % int(bake_progress / bake_time * 100.0)
 		var seconds := int(ceil(max(order.time_left, 0.0)))
-		var late := "  LATE!" if order.time_left < 0.0 else ""
-		text += "#%d  %s  -  %s  -  %ds%s\n" % [order.id, house_name(order.house), status, seconds, late]
+		var late := " LATE!" if order.time_left < 0.0 else ""
+		text += "%s - %s - %ds%s\n" % [house_name(order.house), status, seconds, late]
 	order_label.text = text
 	
 func find_order(state: String):
