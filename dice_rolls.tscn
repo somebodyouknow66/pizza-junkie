@@ -1,0 +1,278 @@
+[gd_scene format=3 uid="uid://nj7irqo3lmew"]
+
+[ext_resource type="Texture2D" uid="uid://c30pfdvbooh1s" path="res://dice_rolls.png" id="1_2oyp3"]
+[ext_resource type="Script" uid="uid://trw18q6ebt5x" path="res://dice_rolls.gd" id="1_wpkde"]
+[ext_resource type="Script" uid="uid://c2sacp5b8gcck" path="res://1.gd" id="2_08m86"]
+[ext_resource type="Script" uid="uid://bt6vgtfpufvin" path="res://4.gd" id="3_x7bm6"]
+[ext_resource type="Script" uid="uid://rafdnsbn845b" path="res://5.gd" id="4_q5syc"]
+[ext_resource type="Script" uid="uid://hf1uiapx2kio" path="res://6.gd" id="5_wpkde"]
+[ext_resource type="Texture2D" uid="uid://v4uthlxh3l4p" path="res://360_F_171845099_HX3VakW5hyUBjGU7uoo7QwcqQg6JBJwI.jpg" id="6_q5syc"]
+[ext_resource type="FontFile" uid="uid://bse6csi6u8d6h" path="res://CherryBombOne-Regular.ttf" id="7_wpkde"]
+[ext_resource type="Texture2D" uid="uid://dhleihngv73op" path="res://image-Photoroom.png" id="8_oqg1f"]
+[ext_resource type="Texture2D" uid="uid://btl4q5pokd7ql" path="res://Removal-933.png" id="10_y8e16"]
+[ext_resource type="Texture2D" uid="uid://b70yhryenmav1" path="res://cash.png" id="11_8egv4"]
+[ext_resource type="Script" uid="uid://bfqhca0qyik5o" path="res://casino_button.gd" id="12_jlva2"]
+[ext_resource type="Script" uid="uid://c3pxxuyegnbr5" path="res://button.gd" id="13_6d4c5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oqg1f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8e16"]
+bg_color = Color(0, 0.7294118, 0.047058824, 0.22745098)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_y8e16"]
+texture = ExtResource("6_q5syc")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8egv4"]
+bg_color = Color(0, 0, 0, 0.11372549)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlva2"]
+bg_color = Color(0.92781943, 1, 0.96311516, 0.80784315)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r1t7l"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n7hfe"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Dice Rolls" type="Node2D" unique_id=516969335]
+script = ExtResource("1_wpkde")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=793263310]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_2oyp3")
+
+[node name="Button" type="CanvasLayer" parent="." unique_id=334369419]
+
+[node name="1" type="Button" parent="Button" unique_id=564218015]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 130.0
+offset_top = -178.0
+offset_right = 240.0
+offset_bottom = -42.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_oqg1f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y8e16")
+text = "1"
+alignment = 2
+script = ExtResource("2_08m86")
+
+[node name="4" type="Button" parent="Button" unique_id=1236494836]
+offset_left = 367.0
+offset_top = 153.0
+offset_right = 471.0
+offset_bottom = 289.0
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_oqg1f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y8e16")
+text = "4"
+alignment = 2
+script = ExtResource("3_x7bm6")
+
+[node name="5" type="Button" parent="Button" unique_id=792916088]
+offset_left = 620.0
+offset_top = 153.0
+offset_right = 732.0
+offset_bottom = 289.0
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_oqg1f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y8e16")
+text = "5"
+alignment = 2
+script = ExtResource("4_q5syc")
+
+[node name="6" type="Button" parent="Button" unique_id=669899851]
+offset_left = 894.0
+offset_top = 148.0
+offset_right = 998.0
+offset_bottom = 284.0
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_oqg1f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y8e16")
+text = "6"
+alignment = 2
+script = ExtResource("5_wpkde")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2114573415]
+
+[node name="Pizza Chips" type="Panel" parent="CanvasLayer" unique_id=580797603]
+offset_right = 273.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_y8e16")
+
+[node name="Label" type="Label" parent="CanvasLayer/Pizza Chips" unique_id=1647572007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8egv4")
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Pizza Chips" unique_id=1522353537]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -25.5
+offset_right = 68.0
+offset_bottom = 27.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jlva2")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Pizza Chips/Panel" unique_id=1796132026]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_oqg1f")
+expand_mode = 2
+
+[node name="Dice Rolls" type="Panel" parent="CanvasLayer" unique_id=1674728802]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -273.0
+offset_bottom = 70.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_y8e16")
+
+[node name="Label" type="Label" parent="CanvasLayer/Dice Rolls" unique_id=467965486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8egv4")
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Dice Rolls" unique_id=1761484476]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -25.5
+offset_right = 68.0
+offset_bottom = 27.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jlva2")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Dice Rolls/Panel" unique_id=433349114]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_y8e16")
+expand_mode = 2
+
+[node name="Coins" type="Panel" parent="CanvasLayer" unique_id=2142255268]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -136.5
+offset_right = 136.5
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_y8e16")
+
+[node name="Label" type="Label" parent="CanvasLayer/Coins" unique_id=1548095507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8egv4")
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Coins" unique_id=540678505]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -25.5
+offset_right = 68.0
+offset_bottom = 27.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jlva2")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Coins/Panel" unique_id=70443605]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_8egv4")
+expand_mode = 2
+
+[node name="CasinoButton" type="Button" parent="." unique_id=1066958948]
+offset_left = 855.0
+offset_top = 555.0
+offset_right = 1136.0
+offset_bottom = 636.0
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxFlat_r1t7l")
+text = "Casino"
+script = ExtResource("12_jlva2")
+
+[node name="ShopButton" type="Button" parent="." unique_id=1646214755]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 863.0
+offset_top = 453.0
+offset_right = 1144.0
+offset_bottom = 534.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("7_wpkde")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxFlat_n7hfe")
+text = "SHOP"
+script = ExtResource("13_6d4c5")
+
+[connection signal="pressed" from="Button/1" to="Button/1" method="_on_pressed"]
+[connection signal="pressed" from="Button/4" to="Button/4" method="_on_pressed"]
+[connection signal="pressed" from="Button/5" to="Button/5" method="_on_pressed"]
+[connection signal="pressed" from="Button/6" to="Button/6" method="_on_pressed"]
+[connection signal="pressed" from="CasinoButton" to="CasinoButton" method="_on_pressed"]
+[connection signal="pressed" from="ShopButton" to="ShopButton" method="_on_pressed"]
