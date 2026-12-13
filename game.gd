@@ -38,7 +38,7 @@ func _ready() -> void:
 	update_screen()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _process(delta: float) -> void:
 	if shop_open:
 		update_baking(delta)

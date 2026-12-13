@@ -1302,49 +1302,49 @@ position = Vector2(-407, 330.00003)
 scale = Vector2(0.2747845, 0.273399)
 texture = ExtResource("3_m4qw5")
 
-[node name="House1" type="Sprite2D" parent="." unique_id=58682294]
+[node name="Aslam" type="Sprite2D" parent="." unique_id=58682294]
 texture_filter = 1
 position = Vector2(2470, 74)
 scale = Vector2(5.578124, 5.3749995)
 texture = ExtResource("12_tjo62")
 
-[node name="House2" type="Sprite2D" parent="." unique_id=2049925780]
+[node name="Dr Doom" type="Sprite2D" parent="." unique_id=2049925780]
 texture_filter = 1
 position = Vector2(2126, 50)
 scale = Vector2(5.718745, 5.7812495)
 texture = ExtResource("7_u40xr")
 
-[node name="House3" type="Sprite2D" parent="." unique_id=1203238497]
+[node name="Thor" type="Sprite2D" parent="." unique_id=1203238497]
 texture_filter = 1
 position = Vector2(948.99994, 335)
 scale = Vector2(7.406246, 6)
 texture = ExtResource("6_vldoy")
 
-[node name="House4" type="Sprite2D" parent="." unique_id=1478246505]
+[node name="somebodyouknow" type="Sprite2D" parent="." unique_id=1478246505]
 texture_filter = 1
 position = Vector2(2145.2498, 646.25)
 scale = Vector2(6.546879, 5.828125)
 texture = ExtResource("17_ac3tn")
 
-[node name="House5" type="Sprite2D" parent="." unique_id=340898480]
+[node name="Mohsinn" type="Sprite2D" parent="." unique_id=340898480]
 texture_filter = 1
 position = Vector2(2436.0002, 635.75)
 scale = Vector2(7.3437543, 6.6093755)
 texture = ExtResource("18_8yqyo")
 
-[node name="House6" type="Sprite2D" parent="." unique_id=1844245487]
+[node name="Batman" type="Sprite2D" parent="." unique_id=1844245487]
 texture_filter = 1
 position = Vector2(1630.9998, 352.99997)
 scale = Vector2(7.1875, 6.15625)
 texture = ExtResource("16_7npxb")
 
-[node name="House7" type="Sprite2D" parent="." unique_id=1585052747]
+[node name="Hannann" type="Sprite2D" parent="." unique_id=1585052747]
 texture_filter = 1
 position = Vector2(1292.0001, 352)
 scale = Vector2(6.8906245, 6.1093745)
 texture = ExtResource("15_jc28h")
 
-[node name="House8" type="Sprite2D" parent="." unique_id=109371878]
+[node name="Pizza Family" type="Sprite2D" parent="." unique_id=109371878]
 texture_filter = 1
 position = Vector2(588, 349)
 scale = Vector2(7.546874, 6.4062505)
@@ -1354,10 +1354,10 @@ texture = ExtResource("13_51c5s")
 position = Vector2(-586, 470)
 
 [node name="Tree" parent="." unique_id=1661826524 instance=ExtResource("14_vnleo")]
-position = Vector2(-127.00009, 163.99998)
+position = Vector2(-1139, 261)
 
 [node name="Tree2" parent="." unique_id=1584622775 instance=ExtResource("14_vnleo")]
-position = Vector2(199, 850)
+position = Vector2(-732, 785)
 
 [node name="Tree4" parent="." unique_id=435862087 instance=ExtResource("14_vnleo")]
 position = Vector2(2201.9998, 338.00003)
@@ -1366,16 +1366,31 @@ position = Vector2(2201.9998, 338.00003)
 position = Vector2(2435, 430)
 
 [node name="Tree6" parent="." unique_id=758103312 instance=ExtResource("14_vnleo")]
-position = Vector2(2721, -102.99994)
+position = Vector2(1628, 53)
+
+[node name="Tree9" parent="." unique_id=480048952 instance=ExtResource("14_vnleo")]
+position = Vector2(1547, 758)
+
+[node name="Tree10" parent="." unique_id=1843868353 instance=ExtResource("14_vnleo")]
+position = Vector2(971, 753)
+
+[node name="Tree11" parent="." unique_id=1110991020 instance=ExtResource("14_vnleo")]
+position = Vector2(1122, 75)
+
+[node name="Tree12" parent="." unique_id=2093008626 instance=ExtResource("14_vnleo")]
+position = Vector2(2737, -38)
+
+[node name="Tree13" parent="." unique_id=2042493866 instance=ExtResource("14_vnleo")]
+position = Vector2(2468, 1044)
 
 [node name="Tree7" parent="." unique_id=506987643 instance=ExtResource("14_vnleo")]
-position = Vector2(1620.0001, 23.999985)
+position = Vector2(495, 132)
 
 [node name="Tree8" parent="." unique_id=1844767466 instance=ExtResource("14_vnleo")]
-position = Vector2(1443, 802.99994)
+position = Vector2(313, 781)
 
 [node name="Tree3" parent="." unique_id=1213753737 instance=ExtResource("14_vnleo")]
-position = Vector2(600, 4.999996)
+position = Vector2(-341, 129)
 
 [node name="PizzaTake" parent="." unique_id=1746977949 instance=ExtResource("14_y687k")]
 position = Vector2(-461, 395)
