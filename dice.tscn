@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cx8osts58mld8"]
+
+[ext_resource type="PackedScene" uid="uid://dc1vye74nmphw" path="res://ReaperD6.glb" id="1_ju2fo"]
+[ext_resource type="Script" uid="uid://bwnfc6hak6nyy" path="res://dice.gd" id="1_m4jp2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fx7bn"]
+size = Vector3(0.9824111, 0.9630226, 0.947937)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1191476384]
+script = ExtResource("1_m4jp2")
+
+[node name="ReaperD6" parent="." unique_id=1594790849 instance=ExtResource("1_ju2fo")]
+transform = Transform3D(0.9198215, 0, 0.3923371, 0, 1, 0, -0.3923371, 0, 0.9198215, -0.015324116, 0.10801774, 0.034175128)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1164566014]
+transform = Transform3D(0.9999684, 0, -0.007950141, 0, 1, 0, 0.007950141, 0, 0.9999684, -0.024959847, 0.6300491, -0.16554393)
+shape = SubResource("BoxShape3D_fx7bn")
+
+[node name="Faces" type="Node3D" parent="." unique_id=1654470485]
+
+[node name="1" type="Node3D" parent="Faces" unique_id=221725880]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 1.0916412, 0)
+
+[node name="2" type="Node3D" parent="Faces" unique_id=1770638431]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5021541, 0.5349802)
+
+[node name="3" type="Node3D" parent="Faces" unique_id=1672267366]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.45295668, 0.42555857, 0.024837375)
+
+[node name="4" type="Node3D" parent="Faces" unique_id=2147044565]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.0753293, 0.37818718, 0)
+
+[node name="5" type="Node3D" parent="Faces" unique_id=807726720]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.35197914, -0.4803301)
+
+[node name="6" type="Node3D" parent="Faces" unique_id=44112662]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.0050770044, -1.1328411, 0.009281397)

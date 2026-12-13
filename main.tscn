@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://bo8m1gimtk728"]
+
+[ext_resource type="Script" uid="uid://ns3y6pf7b6uo" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cn2npvgfv8cij" path="res://die.tscn" id="1_ig7tw"]
+[ext_resource type="ArrayMesh" uid="uid://bgl6vumeuqs1o" path="res://доска.obj" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://v4uthlxh3l4p" path="res://360_F_171845099_HX3VakW5hyUBjGU7uoo7QwcqQg6JBJwI.jpg" id="3_7mycd"]
+[ext_resource type="FontFile" uid="uid://bse6csi6u8d6h" path="res://CherryBombOne-Regular.ttf" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://dhleihngv73op" path="res://image-Photoroom.png" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://c3pxxuyegnbr5" path="res://button.gd" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://btl4q5pokd7ql" path="res://Removal-933.png" id="8_kek77"]
+[ext_resource type="Texture2D" uid="uid://b70yhryenmav1" path="res://cash.png" id="9_4c57u"]
+[ext_resource type="Script" uid="uid://bl12723dtpv4a" path="res://message.gd" id="10_4c57u"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fx7bn"]
+albedo_color = Color(0, 0.3731006, 0.041025143, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_00b3e"]
+size = Vector3(5.4520264, 0.63526917, 3.747673)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e6fce"]
+size = Vector3(42.776184, 19.644745, 2.4228632)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mn7fh"]
+size = Vector3(3.4256592, 19.044312, 27.626427)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fx7bn"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_efxa6"]
+texture = ExtResource("3_7mycd")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
+bg_color = Color(0, 0, 0, 0.11372549)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
+bg_color = Color(0.92781943, 1, 0.96311516, 0.80784315)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="Node3D" type="Node3D" unique_id=1305520180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14659119, 0)
+script = ExtResource("1_0xm2m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=156159270]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2059312882]
+transform = Transform3D(0.22902547, -0.97327006, 0.017115623, -0.17456341, -0.023766719, 0.984359, -0.95764035, -0.22843106, -0.17534055, 3.0031586, 26.979443, -14.301575)
+light_color = Color(2.4929311, 0.93968993, 2.4929311, 1)
+light_energy = 3.222
+light_indirect_energy = 2.079
+shadow_enabled = true
+sky_mode = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=161733589]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, -50.03209, -12.986687, 55.365654)
+mesh = ExtResource("2_h2yge")
+surface_material_override/0 = SubResource("StandardMaterial3D_fx7bn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=133279213]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1470593161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8208704, 2.1556149, -6.103608)
+shape = SubResource("BoxShape3D_00b3e")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=730816818]
+transform = Transform3D(0.9972634, 0.0073682787, 0.07356337, -0.07266347, -0.08580717, 0.9936585, 0.013633817, -0.99628454, -0.08503693, -1.3971233, 23.96875, 3.8612785)
+
+[node name="RigidBody3D" parent="." unique_id=1191476384 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5451031, 6.1094894, 7.6118927)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=302626437]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=979865885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9346619, 12.682924, -8.13358)
+shape = SubResource("BoxShape3D_e6fce")
+debug_color = Color(0.88833743, 0, 0.32178113, 0.41960785)
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1137914654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 34.756886)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1687067123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9346619, 12.682924, -16.146996)
+shape = SubResource("BoxShape3D_e6fce")
+debug_color = Color(0.88833743, 0, 0.32178113, 0.41960785)
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=1154793836]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=127358359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.17562, 13.233013, 5.321308)
+shape = SubResource("BoxShape3D_mn7fh")
+debug_color = Color(0.99102455, 0, 0.2768106, 0.41960785)
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=1142134151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.877167, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4" unique_id=241796655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.925161, 9.449619, 6.950857)
+shape = SubResource("BoxShape3D_mn7fh")
+debug_color = Color(0.99102455, 0, 0.2768106, 0.41960785)
+
+[node name="ShopButton" type="Button" parent="." unique_id=615186156]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -281.0
+offset_top = -81.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_272bh")
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxFlat_fx7bn")
+text = "SHOP"
+script = ExtResource("7_272bh")
+
+[node name="Pizza Chips" type="Panel" parent="." unique_id=526636203]
+offset_right = 273.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_efxa6")
+
+[node name="Label" type="Label" parent="Pizza Chips" unique_id=64008037]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_272bh")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_dg77c")
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pizza Chips" unique_id=646385191]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -25.5
+offset_right = 68.0
+offset_bottom = 27.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ycdy4")
+
+[node name="TextureRect" type="TextureRect" parent="Pizza Chips/Panel" unique_id=1446907737]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_5vw27")
+expand_mode = 2
+
+[node name="Dice Rolls" type="Panel" parent="." unique_id=1913730436]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -273.0
+offset_bottom = 70.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_efxa6")
+
+[node name="Label" type="Label" parent="Dice Rolls" unique_id=316952947]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_272bh")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_dg77c")
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Dice Rolls" unique_id=760572142]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -25.5
+offset_right = 68.0
+offset_bottom = 27.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ycdy4")
+
+[node name="TextureRect" type="TextureRect" parent="Dice Rolls/Panel" unique_id=1196279305]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_kek77")
+expand_mode = 2
+
+[node name="Coins" type="Panel" parent="." unique_id=1898592328]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -136.5
+offset_right = 136.5
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_efxa6")
+
+[node name="Label" type="Label" parent="Coins" unique_id=1568560303]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_272bh")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_dg77c")
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Coins" unique_id=894533689]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 15.0
+offset_top = -25.5
+offset_right = 68.0
+offset_bottom = 27.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ycdy4")
+
+[node name="TextureRect" type="TextureRect" parent="Coins/Panel" unique_id=1201279690]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_4c57u")
+expand_mode = 2
+
+[node name="Message" type="Label" parent="." unique_id=1407122662]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -94.0
+offset_right = 313.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_272bh")
+theme_override_font_sizes/font_size = 25
+script = ExtResource("10_4c57u")
+
+[connection signal="pressed" from="ShopButton" to="ShopButton" method="_on_pressed"]
