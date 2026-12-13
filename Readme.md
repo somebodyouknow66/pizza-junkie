@@ -1,7 +1,7 @@
 Story: This game Story is A person- padre ginos, he is a Pizza Delivery Man, That is addicted to dice gambling, Now he has to, wake up and come to the shop on the bike, when he open shop, orders start cominging in his orders notebook, Then the Pizza House, Makes Pizza and he take that to the houses, then after a good money he goes to Cansino and Buy Pizza Chips, then we buy, some rolls by that pizza chips. And He gambles. Lose or win. If Dice get 6, then win more coins otherwise, loses or win less...
 
 
-
+```bash
 Controls...
 
 WASD AND Arrows Keys: Walking
@@ -12,7 +12,7 @@ Credits:
 The Casino: All the Dice, Programing and seting By somebodyouknow
 
 The Overworld, The Pizza Delivery Area or The Starting Point, Programing and seting By iammohsinn404
-
+```
 
 Art & Assets:
 
