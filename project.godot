@@ -13,7 +13,6 @@ config_version=5
 config/name="pizza-junkie"
 run/main_scene="uid://bkpl0imj7avtp"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
 
 [display]
 

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bkpl0imj7avtp"]
 
 [ext_resource type="Texture2D" uid="uid://oj5hj1m6jtsn" path="res://Assets/Tiles/road straight.png" id="1_824ie"]
-[ext_resource type="Script" uid="uid://u3jvg5ugddlc" path="res://game.gd" id="1_tjo62"]
+[ext_resource type="Script" uid="uid://u3jvg5ugddlc" path="res://complete.gd" id="1_tjo62"]
 [ext_resource type="Texture2D" uid="uid://lr04lsy2ofwd" path="res://Assets/Tiles/TX Tileset Grass.png" id="2_lc4f4"]
 [ext_resource type="Texture2D" uid="uid://v5r8gga4qhha" path="res://Assets/Tiles/TX Plant.png" id="3_6cww0"]
 [ext_resource type="Texture2D" uid="uid://tatid05i3ubm" path="res://Assets/Pizza House/Pizzaa house.png" id="3_m4qw5"]
